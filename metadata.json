@@ -1,0 +1,8 @@
+{
+  "name": "Remix Mystery Mastery community",
+  "description": "The premium hub for creators and solopreneurs building freedom through their craft.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
