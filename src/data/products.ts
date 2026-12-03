@@ -200,7 +200,7 @@ export const PRODUCTS_DATA: Record<string, Product> = {
       }
     ],
     ctaButtonText: "Enroll in Mystery Mastery Community - 70,000 NGN",
-    link: "https://wa.link/2te84l"
+    link: "https://wa.link/ezxff5"
   },
 
   'mysterious-psychology': {
@@ -351,7 +351,7 @@ export const PRODUCTS_DATA: Record<string, Product> = {
       }
     ],
     ctaButtonText: "Tap Here to Join Mysterious Psychology Now - ₦27,000",
-    link: "https://wa.link/2te84l"
+    link: "https://wa.link/ezxff5"
   },
 
   'profit-playbook': {
@@ -540,7 +540,7 @@ export const PRODUCTS_DATA: Record<string, Product> = {
       }
     ],
     ctaButtonText: "Unlock HTG Client Acquisition - ₦15,000",
-    link: "https://wa.link/2te84l"
+    link: "https://wa.link/ezxff5"
   }
 };
 

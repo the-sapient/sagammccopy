@@ -1,8 +1,10 @@
 import React from 'react';
-import { Sparkles, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { Sparkles, ShieldCheck, MessageSquare } from 'lucide-react';
 import { ViewId, Product } from '../types';
 import { MMCLogo } from './MMCLogo';
 import { PRODUCTS_DATA } from '../data/products';
+
+const WHATSAPP_URL = 'https://wa.link/ezxff5';
 
 interface FooterProps {
   onSwitchView?: (view: ViewId) => void;
@@ -23,8 +25,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenJoinModal, onOpenCheckout 
   };
 
   const handleEnrollClick = () => {
-    if (mmcProduct?.link) {
-      window.open(mmcProduct.link, '_blank', 'noopener,noreferrer');
+    const paymentEl = document.getElementById('payment');
+    if (paymentEl) {
+      paymentEl.scrollIntoView({ behavior: 'smooth' });
     } else if (onOpenCheckout && mmcProduct) {
       onOpenCheckout(mmcProduct);
     } else {
@@ -102,12 +105,23 @@ export const Footer: React.FC<FooterProps> = ({ onOpenJoinModal, onOpenCheckout 
                 Unlock subconscious buying triggers, daily copy feedback, and client positioning for a one-time fee of ₦70,000 NGN.
               </p>
             </div>
-            <button
-              onClick={handleEnrollClick}
-              className="w-full py-3 px-4 bg-embergold hover:bg-embergold/90 text-obsidian font-bold text-xs rounded-xl transition-all cursor-pointer shadow-md shadow-embergold/10 text-center font-display"
-            >
-              Enroll Now • ₦70,000 NGN
-            </button>
+            <div className="space-y-2.5">
+              <button
+                onClick={handleEnrollClick}
+                className="w-full py-3 px-4 bg-embergold hover:bg-embergold/90 text-obsidian font-bold text-xs rounded-xl transition-all cursor-pointer shadow-md shadow-embergold/10 text-center font-display"
+              >
+                Enroll Now • ₦70,000 NGN
+              </button>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 px-4 bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#25D366] border border-[#25D366]/30 font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2"
+              >
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>WhatsApp Contact &amp; Payment Confirmation</span>
+              </a>
+            </div>
           </div>
 
         </div>
@@ -121,7 +135,15 @@ export const Footer: React.FC<FooterProps> = ({ onOpenJoinModal, onOpenCheckout 
             <span className="hover:text-slate-400 cursor-pointer">Privacy Policy</span>
             <span className="hover:text-slate-400 cursor-pointer">Terms of Service</span>
             <span className="hover:text-slate-400 cursor-pointer">Earnings Disclaimer</span>
-            <a href="mailto:mmcsupport123@gmail.com" className="hover:text-slate-400 cursor-pointer">Support</a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-400 hover:text-emerald-300 font-semibold transition-colors"
+            >
+              WhatsApp Support
+            </a>
+            <a href="mailto:mmcsupport123@gmail.com" className="hover:text-slate-400 cursor-pointer">Email</a>
           </div>
         </div>
       </div>

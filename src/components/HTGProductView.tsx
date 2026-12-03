@@ -162,7 +162,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
                   Get HTG Acquisition • {product.currencySymbol || '₦'}{product.price.toLocaleString()} {product.currencySuffix}
                 </button>
                 <div className="flex items-center justify-center gap-4 text-[11px] text-slate-500 font-mono">
-                  <span>🔒 Secure Moniepoint Checkout</span>
+                  <span>🔒 Secure OPay Bank Transfer</span>
                   <span>•</span>
                   <span>🤝 Payback Guarantee Backed</span>
                 </div>
@@ -862,76 +862,47 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
         </div>
       </section>
 
-      {/* 10. BANK TRANSFER & MOBILE MONEY CHOICES */}
+      {/* 10. PAYMENT METHOD */}
       <section className="py-20 bg-slate-950 border-t border-slate-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-10">
             <h3 className="text-2xl font-extrabold text-white">
-              Alternative Payment Directions
+              Payment Method
             </h3>
             <p className="text-xs text-slate-400 mt-2 font-mono">
-              Choose Direct Bank Transfer or Mobile Money below
+              Make a direct transfer to our verified OPay account below
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-800 space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-sm text-white">🇳🇬 Nigeria Bank Transfer</span>
+              <span className="font-mono text-xs text-embergold font-bold">₦70,000 NGN</span>
+            </div>
+            <p className="text-xs text-slate-400">Make a direct transfer to our verified OPay account:</p>
             
-            {/* Nigeria Transfer Card */}
-            <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-800 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-sm text-white">🇳🇬 Nigeria Bank Transfer</span>
-                <span className="font-mono text-xs text-embergold font-bold">₦15,000 NGN</span>
+            <div className="bg-slate-950 p-4 rounded-xl space-y-2.5 font-mono text-xs border border-slate-850">
+              <div className="flex justify-between">
+                <span className="text-slate-500">Bank:</span>
+                <span className="text-white font-bold">OPay</span>
               </div>
-              <p className="text-xs text-slate-400">Make a direct transfer to our verified Moniepoint collection channel:</p>
-              
-              <div className="bg-slate-950 p-4 rounded-xl space-y-2.5 font-mono text-xs border border-slate-850">
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Bank:</span>
-                  <span className="text-white font-bold">Moniepoint</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Account:</span>
-                  <span className="text-embergold font-bold select-all">9123006608</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Account Name:</span>
-                  <span className="text-white font-bold text-right">Chidiebube Nicholas Divine</span>
-                </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Account Number:</span>
+                <span className="text-embergold font-bold select-all">9042447293</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-500">Account Name:</span>
+                <span className="text-white font-bold text-right">Chidiebube Nicholas Divine</span>
               </div>
             </div>
-
-            {/* Ghana Mobile Money Card */}
-            <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-800 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-sm text-white">🇬🇭 Ghana Mobile Money</span>
-                <span className="font-mono text-xs text-embergold font-bold">150 Ghana Cedis</span>
-              </div>
-              <p className="text-xs text-slate-400">Make a direct mobile money transfer to our verified Vodafone line:</p>
-              
-              <div className="bg-slate-950 p-4 rounded-xl space-y-2.5 font-mono text-xs border border-slate-850">
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Network:</span>
-                  <span className="text-white font-bold">Vodafone line</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Number:</span>
-                  <span className="text-embergold font-bold select-all">0502328878</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Account Name:</span>
-                  <span className="text-white font-bold text-right">Nsofor Chidinma</span>
-                </div>
-              </div>
-            </div>
-
           </div>
 
           <div className="text-center mt-10 space-y-4">
             <p className="text-xs text-slate-400">
-              Once transfer is done, send your evidence using the button below or our chat channel.
+              Once transfer is done, send your evidence using the WhatsApp button below.
             </p>
             <a 
-              href="https://wa.me/2348165159748"
+              href="https://wa.link/ezxff5"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition-all"

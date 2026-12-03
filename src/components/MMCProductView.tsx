@@ -2,9 +2,12 @@ import React, { useState } from 'react';
 import { 
   CheckCircle2, Star, Sparkles, Brain, 
   Award, Users, Target, ShieldCheck, Cpu, BookOpen, 
-  AlertCircle, XCircle, ChevronDown, Check, GraduationCap, MessageSquare
+  AlertCircle, XCircle, ChevronDown, Check, Copy, GraduationCap, MessageSquare
 } from 'lucide-react';
 import { Product, ViewId } from '../types';
+
+const WHATSAPP_PAYMENT_URL = 'https://wa.link/ezxff5';
+const OPAY_ACCOUNT_NUMBER = '9042447293';
 
 interface MMCProductViewProps {
   product: Product;
@@ -12,18 +15,50 @@ interface MMCProductViewProps {
   onOpenCheckout: (product: Product) => void;
 }
 
-export const MMCProductView: React.FC<MMCProductViewProps> = ({ product, onOpenCheckout }) => {
+export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const toggleFaq = (idx: number) => {
     setOpenFaqIdx(openFaqIdx === idx ? null : idx);
   };
 
   const handleEnroll = () => {
-    if (product.link) {
-      window.open(product.link, '_blank', 'noopener,noreferrer');
-    } else {
-      onOpenCheckout(product);
+    const paymentEl = document.getElementById('payment');
+    if (paymentEl) {
+      paymentEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleCopyAccountNumber = async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(OPAY_ACCOUNT_NUMBER);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = OPAY_ACCOUNT_NUMBER;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-9999px';
+        document.body.appendChild(textArea);
+        textArea.focus();
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      const textArea = document.createElement('textarea');
+      textArea.value = OPAY_ACCOUNT_NUMBER;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textArea);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
     }
   };
 
@@ -819,7 +854,88 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product, onOpenC
         </div>
       </section>
 
-      {/* 10. FAQs SECTION */}
+      {/* 10. PAYMENT METHOD & WHATSAPP CONFIRMATION SECTION */}
+      <section id="payment" className="py-20 bg-slate-950 border-t border-slate-900 relative">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="bg-gradient-to-b from-emerald-500/10 via-slate-900 to-slate-950 border-2 border-emerald-500/40 rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl shadow-emerald-950/40 text-center">
+            <span className="px-3.5 py-1 text-xs font-black uppercase tracking-widest bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full inline-block mb-4 font-mono">
+              Payment Method
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight mb-8">
+              Send Payment To
+            </h2>
+
+            {/* Bank Details Box */}
+            <div className="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 sm:p-6 mb-8 text-left divide-y divide-slate-800/80">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5">
+                <span className="text-xs sm:text-sm font-semibold text-slate-400">Bank</span>
+                <span className="text-base sm:text-lg font-bold text-white">OPay</span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-4 px-3 sm:px-4 -mx-3 sm:-mx-4 my-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                <span className="text-xs sm:text-sm font-semibold text-slate-300">Account Number</span>
+                <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3">
+                  <span
+                    id="opay-account-number"
+                    className="text-xl sm:text-2xl font-black font-mono tracking-wider text-emerald-400 select-all"
+                  >
+                    {OPAY_ACCOUNT_NUMBER}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyAccountNumber}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all cursor-pointer active:scale-95 shadow-md shadow-emerald-500/20"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy Account Number</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5">
+                <span className="text-xs sm:text-sm font-semibold text-slate-400">Account Name</span>
+                <span className="text-base sm:text-lg font-bold text-white">Chidiebube Nicholas Divine</span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pt-3.5 pb-1">
+                <span className="text-xs sm:text-sm font-semibold text-slate-400">Amount</span>
+                <span className="text-xl sm:text-2xl font-black font-mono text-amber-400">₦70,000 NGN</span>
+              </div>
+            </div>
+
+            {/* Payment Instructions & WhatsApp Confirmation Button */}
+            <div className="max-w-lg mx-auto space-y-5">
+              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="font-bold text-white mb-1.5">Payment Instructions</p>
+                <p>
+                  Transfer <strong className="text-amber-400">₦70,000</strong> to the <strong className="text-white">OPay</strong> account above, then click the WhatsApp button below to send your payment screenshot for confirmation and instant access.
+                </p>
+              </div>
+
+              <a
+                href={WHATSAPP_PAYMENT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-4 px-6 rounded-2xl font-black text-sm sm:text-base bg-[#25D366] hover:bg-[#22c35e] text-slate-950 shadow-xl shadow-[#25D366]/20 transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2.5 font-display"
+              >
+                <MessageSquare className="w-5 h-5 fill-slate-950" />
+                <span>Send Payment Confirmation on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 11. FAQs SECTION */}
       <section id="faq" className="py-24 bg-slate-900/40 border-t border-slate-900/80">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">

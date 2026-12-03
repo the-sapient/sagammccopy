@@ -27,8 +27,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenJoinModal, onOpenCheckout 
 
   const handleEnrollClick = () => {
     setIsMobileMenuOpen(false);
-    if (mmcProduct?.link) {
-      window.open(mmcProduct.link, '_blank', 'noopener,noreferrer');
+    const paymentEl = document.getElementById('payment');
+    if (paymentEl) {
+      paymentEl.scrollIntoView({ behavior: 'smooth' });
     } else if (onOpenCheckout && mmcProduct) {
       onOpenCheckout(mmcProduct);
     } else {
