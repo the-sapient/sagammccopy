@@ -863,7 +863,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
       </section>
 
       {/* 10. PAYMENT METHOD */}
-      <section className="py-20 bg-slate-950 border-t border-slate-900">
+      <section id="payment" className="py-20 bg-slate-950 border-t border-slate-900 scroll-mt-36">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-xl mx-auto mb-10">
             <h3 className="text-2xl font-extrabold text-white">

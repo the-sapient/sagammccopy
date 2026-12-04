@@ -67,21 +67,22 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
       
       {/* Sticky Action Breadcrumb */}
       <div className="bg-slate-900/90 border-b border-slate-800/80 sticky top-20 z-30 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span className="text-xs font-bold text-slate-200 tracking-wide font-mono">
-              Mystery Mastery Community (MMC)
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
+            <span className="text-xs font-bold text-slate-200 tracking-wide font-mono truncate">
+              <span className="sm:hidden">MMC</span>
+              <span className="hidden sm:inline">Mystery Mastery Community (MMC)</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="hidden md:inline text-xs font-mono text-emerald-400 font-bold">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <span className="hidden md:inline text-xs font-mono text-emerald-400 font-bold whitespace-nowrap">
               Lifetime Access • {product.currencySymbol || '₦'}{product.price.toLocaleString()}{product.currencySuffix ? ` ${product.currencySuffix}` : ''}
             </span>
             <button
               onClick={handleEnroll}
-              className="py-2 px-4 rounded-xl font-black text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md transition-all cursor-pointer active:scale-95 font-display"
+              className="py-2 px-3 sm:px-4 min-h-[38px] rounded-xl font-black text-[11px] sm:text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md transition-all cursor-pointer active:scale-95 font-display whitespace-nowrap"
             >
               Enroll Now • ₦70,000 NGN
             </button>
@@ -90,31 +91,31 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
       </div>
 
       {/* 1. HERO SECTION - High Impact Copywriting Header */}
-      <section className="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28">
+      <section className="relative overflow-hidden pt-10 pb-16 sm:pt-12 sm:pb-20 md:pt-20 md:pb-28">
         {/* Decorative background glow */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-amber-500/10 blur-[120px] pointer-events-none rounded-full" />
         <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[200px] bg-emerald-500/5 blur-[100px] pointer-events-none rounded-full" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-4xl mx-auto space-y-6 mb-12">
-            <span className="px-3.5 py-1 text-xs font-black uppercase tracking-widest bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full inline-block">
+          <div className="text-center max-w-4xl mx-auto space-y-5 sm:space-y-6 mb-10 sm:mb-12">
+            <span className="px-3.5 py-1.5 text-[10px] sm:text-xs font-black uppercase tracking-wider sm:tracking-widest leading-relaxed bg-amber-500/10 text-amber-400 border border-amber-500/20 rounded-full inline-block">
               AFRICA'S #1 COPYWRITING &amp; MARKETING PSYCHOLOGY COMMUNITY
             </span>
 
-            <h1 className="text-sm font-mono tracking-widest uppercase text-emerald-400 font-bold block">
+            <h1 className="text-xs sm:text-sm font-mono tracking-widest uppercase text-emerald-400 font-bold block">
               {product.name}
             </h1>
             
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.1] font-sans">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.15] sm:leading-[1.1] font-sans">
               Africa's <span className="text-amber-400">ONLY</span> Copywriting &amp; Marketing Psychology Community with Daily, Personalised Mentorship.
             </h2>
 
-            <p className="text-base sm:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto font-medium">
+            <p className="text-sm sm:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto font-medium">
               In Nigeria alone, over 700 new copywriters are trained every month—more than 8,400 every year, entering the same market with the exact same 30-day certificate. Real mastery is not a 30-day skill. Unlock the subconscious psychological secrets and direct daily mentorship needed to stand apart and land high-paying clients.
             </p>
 
             {/* Rating Indicator */}
-            <div className="flex flex-wrap items-center justify-center gap-4 text-xs pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs pt-2">
               <div className="flex items-center gap-1 bg-slate-900 px-3.5 py-1.5 rounded-full border border-slate-800">
                 <div className="flex text-amber-400">
                   {[...Array(5)].map((_, i) => (
@@ -124,16 +125,16 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
                 <span className="font-bold text-white ml-1">{product.rating}</span>
                 <span className="text-slate-400">({product.reviewCount}+ Elite Operators)</span>
               </div>
-              <span className="text-slate-400">⚡ Under the direct, daily, personal guidance of <strong className="text-white font-semibold">Sagacious Tehilla</strong></span>
+              <span className="text-slate-400 text-center">⚡ Under the direct, daily, personal guidance of <strong className="text-white font-semibold">Sagacious Tehilla</strong></span>
             </div>
           </div>
 
           {/* Core Flyer Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center max-w-6xl mx-auto pt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center max-w-6xl mx-auto pt-2 sm:pt-4">
             
             {/* The Physical-Style Flyer Display (Left/Center) */}
             <div className="lg:col-span-6 flex justify-center">
-              <div className="relative rounded-3xl overflow-hidden border border-amber-500/30 shadow-2xl bg-slate-900 p-2.5 max-w-sm sm:max-w-md w-full group hover:border-amber-400/50 transition-all duration-300">
+              <div className="relative rounded-3xl overflow-hidden border border-amber-500/30 shadow-2xl bg-slate-900 p-2 sm:p-2.5 max-w-[340px] sm:max-w-md w-full group hover:border-amber-400/50 transition-all duration-300">
                 <div className="absolute top-4 right-4 bg-amber-500 text-slate-950 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full z-10 shadow-md">
                   Official MMC Flyer
                 </div>
@@ -192,12 +193,12 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
               <div className="pt-4 space-y-3">
                 <button
                   onClick={handleEnroll}
-                  className="w-full py-4 px-8 rounded-2xl font-black text-base sm:text-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-xl shadow-emerald-500/25 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95 font-display"
+                  className="w-full py-4 px-5 sm:px-8 min-h-[52px] rounded-2xl font-black text-sm sm:text-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-xl shadow-emerald-500/25 transition-all cursor-pointer flex items-center justify-center gap-2 active:scale-95 font-display text-center"
                 >
-                  <Sparkles className="w-5 h-5 fill-slate-950" />
-                  Enroll in Mystery Mastery Community — ₦70,000 NGN
+                  <Sparkles className="w-5 h-5 fill-slate-950 shrink-0" />
+                  <span>Enroll in Mystery Mastery Community — ₦70,000 NGN</span>
                 </button>
-                <div className="flex items-center justify-center gap-4 text-[11px] text-slate-500 font-mono">
+                <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-500 font-mono text-center">
                   <span>🔒 Secure Checkout</span>
                   <span>•</span>
                   <span>🤝 Lifetime Mentorship Included</span>
@@ -211,7 +212,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
       </section>
 
       {/* 2. THE PROBLEM - THE STRUCTURAL MYTH OF 30-DAY CERTIFICATES */}
-      <section id="problem" className="py-20 bg-slate-900/60 border-y border-slate-900/80">
+      <section id="problem" className="py-16 sm:py-20 bg-slate-900/60 border-y border-slate-900/80 scroll-mt-36">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-red-400 font-mono text-xs font-bold uppercase tracking-widest block mb-2">
@@ -277,7 +278,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
           </div>
 
           {/* Case Quote: Nabeel Isah */}
-          <div className="bg-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-8 relative overflow-hidden mb-8">
+          <div className="bg-slate-950 border border-slate-800 rounded-3xl p-6 pt-10 sm:p-8 sm:pt-9 relative overflow-hidden mb-8">
             <div className="absolute top-0 right-0 bg-red-500/10 text-red-400 text-[10px] font-mono uppercase px-3 py-1 rounded-bl-xl border-l border-b border-red-500/20">
               MEMBER INSIGHT
             </div>
@@ -307,9 +308,9 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
       </section>
 
       {/* 3. THE REVELATION - WHAT MAKES MMC DIFFERENT */}
-      <section id="difference" className="py-20 bg-slate-950">
+      <section id="difference" className="py-16 sm:py-20 bg-slate-950 scroll-mt-36">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <span className="text-emerald-400 font-mono text-xs font-bold uppercase tracking-widest block mb-2">
               💎 THE LIVING COPY FAMILY ENGINEERED FOR GROWTH
             </span>
@@ -322,10 +323,10 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
           </div>
 
           {/* Three Pillars Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-12 sm:mb-16">
             
             {/* Pillar 1 */}
-            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 hover:border-emerald-500/30 transition-all">
+            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 lg:p-8 hover:border-emerald-500/30 transition-all">
               <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mb-6">
                 <Users className="w-6 h-6" />
               </div>
@@ -340,7 +341,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </div>
 
             {/* Pillar 2 */}
-            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 hover:border-emerald-500/30 transition-all">
+            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 lg:p-8 hover:border-emerald-500/30 transition-all">
               <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-6">
                 <Award className="w-6 h-6" />
               </div>
@@ -355,7 +356,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </div>
 
             {/* Pillar 3 */}
-            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 hover:border-emerald-500/30 transition-all">
+            <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 lg:p-8 hover:border-emerald-500/30 transition-all">
               <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-6">
                 <ShieldCheck className="w-6 h-6" />
               </div>
@@ -372,8 +373,8 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
           </div>
 
           {/* Social Proof Quote: David Chibueze */}
-          <div className="bg-slate-900 border-2 border-emerald-500/20 rounded-3xl p-8 max-w-4xl mx-auto shadow-xl relative">
-            <div className="absolute -top-3.5 left-8 bg-emerald-500 text-slate-950 text-[10px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
+          <div className="bg-slate-900 border-2 border-emerald-500/20 rounded-3xl p-6 pt-8 sm:p-8 sm:pt-9 max-w-4xl mx-auto shadow-xl relative">
+            <div className="absolute -top-3.5 left-6 sm:left-8 bg-emerald-500 text-slate-950 text-[10px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
               ELITE MEMBER SPOTLIGHT
             </div>
             
@@ -404,9 +405,9 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
       </section>
 
       {/* 4. THE CURRICULUM - WHAT YOU WILL ACTUALLY LEARN INSIDE MMC */}
-      <section id="curriculum" className="py-24 bg-slate-900/40 border-y border-slate-900/80">
+      <section id="curriculum" className="py-16 sm:py-24 bg-slate-900/40 border-y border-slate-900/80 scroll-mt-36">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
             <span className="text-amber-400 font-mono text-xs font-bold uppercase tracking-widest block mb-2">
               🎓 CORE CURRICULUM &amp; SUBCONSCIOUS MYSTERIES
             </span>
@@ -418,10 +419,10 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             
             {/* Learn Block 1 */}
-            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-8 relative flex flex-col justify-between">
+            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-6 sm:p-8 relative flex flex-col justify-between">
               <div>
                 <span className="text-2xl mb-4 block">🎩</span>
                 <h3 className="text-xl font-bold text-white mb-2">The Psychology of Influence in Marketing</h3>
@@ -435,7 +436,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </div>
 
             {/* Learn Block 2 */}
-            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-8 relative flex flex-col justify-between">
+            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-6 sm:p-8 relative flex flex-col justify-between">
               <div>
                 <span className="text-2xl mb-4 block">🎩</span>
                 <h3 className="text-xl font-bold text-white mb-2">How to Position Yourself So Clients Come to You</h3>
@@ -449,7 +450,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </div>
 
             {/* Learn Block 3 */}
-            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-8 relative flex flex-col justify-between">
+            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-6 sm:p-8 relative flex flex-col justify-between">
               <div>
                 <span className="text-2xl mb-4 block">🎩</span>
                 <h3 className="text-xl font-bold text-white mb-2">Direct Response Marketing &amp; Client Acquisition</h3>
@@ -463,7 +464,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </div>
 
             {/* Learn Block 4 */}
-            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-8 relative flex flex-col justify-between">
+            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-6 sm:p-8 relative flex flex-col justify-between">
               <div>
                 <span className="text-2xl mb-4 block">🎩</span>
                 <h3 className="text-xl font-bold text-white mb-2">Offline Marketing &amp; Bringing it Online</h3>
@@ -477,7 +478,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </div>
 
             {/* Learn Block 5 */}
-            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-8 relative flex flex-col justify-between">
+            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-6 sm:p-8 relative flex flex-col justify-between">
               <div>
                 <span className="text-2xl mb-4 block">🎩</span>
                 <h3 className="text-xl font-bold text-white mb-2">Brand Clarity &amp; Positioning that Sticks</h3>
@@ -491,7 +492,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </div>
 
             {/* Learn Block 6 */}
-            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-8 relative flex flex-col justify-between">
+            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-6 sm:p-8 relative flex flex-col justify-between">
               <div>
                 <span className="text-2xl mb-4 block">🎩</span>
                 <h3 className="text-xl font-bold text-white mb-2">Emotional Response &amp; Subconscious Marketing</h3>
@@ -509,10 +510,10 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
       </section>
 
       {/* 5. PACKAGE DETAILS - EVERYTHING INCLUDED IN YOUR MEMBERSHIP */}
-      <section id="vault" className="py-24 bg-slate-950">
+      <section id="vault" className="py-16 sm:py-24 bg-slate-950 scroll-mt-36">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center mb-16">
+          <div className="text-center mb-12 sm:mb-16">
             <span className="text-emerald-400 font-mono text-xs font-bold uppercase tracking-widest block mb-2">
               📦 COMPLETE SYSTEM VAULT INCLUDED (WORTH OVER ₦500,000)
             </span>
@@ -524,7 +525,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </p>
           </div>
 
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 md:p-12 space-y-6 shadow-2xl">
+          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 md:p-12 space-y-6 shadow-2xl">
             <div className="grid grid-cols-1 gap-4 text-slate-200">
               <div className="flex items-start gap-3.5 border-b border-slate-800/80 pb-4">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
@@ -597,10 +598,10 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
       </section>
 
       {/* 6. TARGET AUDIENCE - WHO MMC IS BUILT FOR */}
-      <section id="who-its-for" className="py-20 bg-slate-900/40 border-y border-slate-900/80">
+      <section id="who-its-for" className="py-16 sm:py-20 bg-slate-900/40 border-y border-slate-900/80 scroll-mt-36">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
             <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
               Is This Community For You?
             </h2>
@@ -609,10 +610,10 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-12">
             
             {/* MMC is for you if */}
-            <div className="bg-emerald-500/5 border border-emerald-500/20 p-8 rounded-3xl">
+            <div className="bg-emerald-500/5 border border-emerald-500/20 p-6 sm:p-8 rounded-3xl">
               <h3 className="text-xl font-bold text-emerald-400 mb-6 flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5" />
                 MMC is the right fit if:
@@ -638,7 +639,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </div>
 
             {/* MMC is NOT for you if */}
-            <div className="bg-rose-500/5 border border-rose-500/20 p-8 rounded-3xl">
+            <div className="bg-rose-500/5 border border-rose-500/20 p-6 sm:p-8 rounded-3xl">
               <h3 className="text-xl font-bold text-rose-400 mb-6 flex items-center gap-2">
                 <XCircle className="w-5 h-5" />
                 MMC is NOT the right fit if:
@@ -662,7 +663,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
           </div>
 
           {/* Testimonial Quote: Florence */}
-          <div className="bg-slate-950 border border-slate-800 rounded-3xl p-8 max-w-3xl mx-auto text-center relative">
+          <div className="bg-slate-950 border border-slate-800 rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto text-center relative">
             <div className="text-2xl mb-2">📜</div>
             <p className="text-slate-300 text-sm md:text-base italic leading-relaxed mb-4">
               "The MMC is the school of knowledge. I have learnt so many things and I am still learning. This school is not for the lazy, impatient, or those who want to reach their destination fast by using shortcuts. It is for those who are ready to learn, research, implement, relearn, and stay ready. Pay particular attention to the teachings. They carry deep insights."
@@ -674,7 +675,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
       </section>
 
       {/* 7. MEET THE BRAINS BEHIND IT */}
-      <section id="founder" className="py-24 bg-slate-900/60 border-t border-slate-900">
+      <section id="founder" className="py-16 sm:py-24 bg-slate-900/60 border-t border-slate-900 scroll-mt-36">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-amber-400 font-mono text-xs font-bold uppercase tracking-widest block mb-2">
@@ -688,16 +689,16 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {/* Co-Owner 1: Sagacious Tehilla */}
-            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-8 shadow-2xl space-y-4 hover:border-amber-500/30 transition-all flex flex-col justify-between">
+            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4 hover:border-amber-500/30 transition-all flex flex-col justify-between">
               <div className="space-y-4">
-                <div className="flex items-center justify-between border-b border-slate-900 pb-4">
+                <div className="flex items-center justify-between gap-3 border-b border-slate-900 pb-4">
                   <div>
                     <h3 className="text-xl font-bold text-white font-display">Sagacious Tehilla</h3>
                     <span className="text-xs text-amber-400 font-mono font-semibold">Co-Owner &amp; Client Acquisition Lead</span>
                   </div>
-                  <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-black text-xs font-mono">
+                  <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-black text-xs font-mono shrink-0">
                     ST
                   </div>
                 </div>
@@ -715,14 +716,14 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
             </div>
 
             {/* Co-Owner 2: David Chijioke */}
-            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-8 shadow-2xl space-y-4 hover:border-amber-500/30 transition-all flex flex-col justify-between">
+            <div className="bg-slate-950 border border-slate-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4 hover:border-amber-500/30 transition-all flex flex-col justify-between">
               <div className="space-y-4">
-                <div className="flex items-center justify-between border-b border-slate-900 pb-4">
+                <div className="flex items-center justify-between gap-3 border-b border-slate-900 pb-4">
                   <div>
                     <h3 className="text-xl font-bold text-white font-display">David Chijioke</h3>
                     <span className="text-xs text-amber-400 font-mono font-semibold">Co-Owner &amp; Copywriting &amp; Marketing Lead</span>
                   </div>
-                  <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-black text-xs font-mono">
+                  <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-black text-xs font-mono shrink-0">
                     DC
                   </div>
                 </div>
@@ -769,28 +770,28 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
       </section>
 
       {/* 9. PRICING & CALL TO ACTION BOX */}
-      <section id="pricing-section" className="py-24 bg-slate-950 border-t border-slate-900 relative">
+      <section id="pricing-section" className="py-16 sm:py-24 bg-slate-950 border-t border-slate-900 relative scroll-mt-36">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           
-          <div className="text-center mb-12">
-            <span className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full">
+          <div className="text-center mb-10 sm:mb-12">
+            <span className="px-3.5 py-1 text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full inline-block">
               LIFETIME MENTORSHIP RATE AVAILABLE
             </span>
-            <h2 className="text-4xl md:text-5xl font-black text-white tracking-tight mt-4 mb-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mt-4 mb-4">
               Your Place Is Waiting
             </h2>
-            <p className="text-slate-400">
+            <p className="text-slate-400 text-sm sm:text-base">
               One-time payment. Unlimited lifetime membership. Daily personal mentorship.
             </p>
           </div>
 
-          <div className="bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-emerald-500 rounded-3xl p-8 md:p-12 shadow-2xl shadow-emerald-950/40 text-center relative overflow-hidden">
+          <div className="bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-emerald-500 rounded-3xl p-6 pt-10 sm:p-8 sm:pt-10 md:p-12 shadow-2xl shadow-emerald-950/40 text-center relative overflow-hidden">
             <div className="absolute top-0 right-0 bg-emerald-500 text-slate-950 text-[10px] font-black uppercase tracking-widest px-4 py-1 rounded-bl-xl font-mono font-bold">
               BEST VALUE
             </div>
 
-            <h3 className="text-2xl font-bold text-white mb-2">{product.name}</h3>
-            <p className="text-xs text-slate-400 mb-8 max-w-md mx-auto">
+            <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">{product.name}</h3>
+            <p className="text-xs text-slate-400 mb-6 sm:mb-8 max-w-md mx-auto">
               Africa's ONLY Copywriting &amp; Marketing Psychology Community with Daily, Personalised Mentorship.
             </p>
 
@@ -798,11 +799,11 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
               <span className="text-xs text-slate-500 line-through font-mono">
                 Original Value: {product.currencySymbol || '₦'}{(150000).toLocaleString()} NGN
               </span>
-              <div className="flex items-baseline justify-center gap-2">
-                <span className="text-5xl md:text-6xl font-black font-mono text-white">
+              <div className="flex flex-wrap items-baseline justify-center gap-2">
+                <span className="text-4xl sm:text-5xl md:text-6xl font-black font-mono text-white">
                   {product.currencySymbol || '₦'}{product.price.toLocaleString()}
                 </span>
-                <span className="text-emerald-400 font-bold font-mono text-lg">{product.currencySuffix || 'NGN'}</span>
+                <span className="text-emerald-400 font-bold font-mono text-base sm:text-lg">{product.currencySuffix || 'NGN'}</span>
               </div>
             </div>
 
@@ -810,7 +811,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
               ⚡ Save {product.currencySymbol || '₦'}{(150000 - product.price).toLocaleString()} • One-Time Payment • No Monthly Fees
             </p>
 
-            <div className="space-y-3.5 text-left max-w-md mx-auto mb-10 text-xs sm:text-sm text-slate-300">
+            <div className="space-y-3.5 text-left max-w-md mx-auto mb-8 sm:mb-10 text-xs sm:text-sm text-slate-300">
               <div className="flex items-center gap-2.5">
                 <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Unlimited Lifetime Access (No recurring subscriptions)</span>
@@ -836,13 +837,13 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
 
             <button
               onClick={handleEnroll}
-              className="w-full py-5 px-8 rounded-2xl font-black text-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-2xl shadow-emerald-500/30 transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-2 font-display"
+              className="w-full py-4 sm:py-5 px-5 sm:px-8 min-h-[52px] rounded-2xl font-black text-sm sm:text-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-2xl shadow-emerald-500/30 transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-2 font-display text-center"
             >
-              <Sparkles className="w-5 h-5 fill-slate-950" />
-              YES, I WANT TO JOIN MMC NOW • {product.currencySymbol || '₦'}{product.price.toLocaleString()} NGN
+              <Sparkles className="w-5 h-5 fill-slate-950 shrink-0" />
+              <span>YES, I WANT TO JOIN MMC NOW • {product.currencySymbol || '₦'}{product.price.toLocaleString()} NGN</span>
             </button>
 
-            <div className="flex items-center justify-center gap-4 text-xs text-slate-500 mt-6 font-mono">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-500 mt-6 font-mono text-center">
               <span>🛡️ Secure Gateway</span>
               <span>•</span>
               <span>⚡ Lifetime Updates</span>
@@ -855,24 +856,24 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
       </section>
 
       {/* 10. PAYMENT METHOD & WHATSAPP CONFIRMATION SECTION */}
-      <section id="payment" className="py-20 bg-slate-950 border-t border-slate-900 relative">
+      <section id="payment" className="py-16 sm:py-20 bg-slate-950 border-t border-slate-900 relative scroll-mt-36">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="bg-gradient-to-b from-emerald-500/10 via-slate-900 to-slate-950 border-2 border-emerald-500/40 rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl shadow-emerald-950/40 text-center">
+          <div className="bg-gradient-to-b from-emerald-500/10 via-slate-900 to-slate-950 border-2 border-emerald-500/40 rounded-3xl p-5 sm:p-10 md:p-12 shadow-2xl shadow-emerald-950/40 text-center">
             <span className="px-3.5 py-1 text-xs font-black uppercase tracking-widest bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 rounded-full inline-block mb-4 font-mono">
               Payment Method
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight mb-8">
+            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight mb-6 sm:mb-8">
               Send Payment To
             </h2>
 
             {/* Bank Details Box */}
-            <div className="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 sm:p-6 mb-8 text-left divide-y divide-slate-800/80">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5">
+            <div className="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 sm:p-6 mb-6 sm:mb-8 text-left space-y-1">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5 border-b border-slate-800/80">
                 <span className="text-xs sm:text-sm font-semibold text-slate-400">Bank</span>
                 <span className="text-base sm:text-lg font-bold text-white">OPay</span>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-4 px-3 sm:px-4 -mx-3 sm:-mx-4 my-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3.5 sm:p-4 my-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                 <span className="text-xs sm:text-sm font-semibold text-slate-300">Account Number</span>
                 <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3">
                   <span
@@ -884,16 +885,16 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
                   <button
                     type="button"
                     onClick={handleCopyAccountNumber}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all cursor-pointer active:scale-95 shadow-md shadow-emerald-500/20"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-all cursor-pointer active:scale-95 shadow-md shadow-emerald-500/20 whitespace-nowrap"
                   >
                     {copied ? (
                       <>
-                        <Check className="w-3.5 h-3.5" />
+                        <Check className="w-3.5 h-3.5 shrink-0" />
                         <span>Copied!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="w-3.5 h-3.5 shrink-0" />
                         <span>Copy Account Number</span>
                       </>
                     )}
@@ -901,9 +902,9 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5 border-b border-slate-800/80">
                 <span className="text-xs sm:text-sm font-semibold text-slate-400">Account Name</span>
-                <span className="text-base sm:text-lg font-bold text-white">Chidiebube Nicholas Divine</span>
+                <span className="text-base sm:text-lg font-bold text-white sm:text-right break-words">Chidiebube Nicholas Divine</span>
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 pt-3.5 pb-1">
@@ -925,9 +926,9 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
                 href={WHATSAPP_PAYMENT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-4 px-6 rounded-2xl font-black text-sm sm:text-base bg-[#25D366] hover:bg-[#22c35e] text-slate-950 shadow-xl shadow-[#25D366]/20 transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2.5 font-display"
+                className="w-full py-4 px-5 sm:px-6 min-h-[52px] rounded-2xl font-black text-sm sm:text-base bg-[#25D366] hover:bg-[#22c35e] text-slate-950 shadow-xl shadow-[#25D366]/20 transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2.5 font-display text-center"
               >
-                <MessageSquare className="w-5 h-5 fill-slate-950" />
+                <MessageSquare className="w-5 h-5 fill-slate-950 shrink-0" />
                 <span>Send Payment Confirmation on WhatsApp</span>
               </a>
             </div>
@@ -936,7 +937,7 @@ export const MMCProductView: React.FC<MMCProductViewProps> = ({ product }) => {
       </section>
 
       {/* 11. FAQs SECTION */}
-      <section id="faq" className="py-24 bg-slate-900/40 border-t border-slate-900/80">
+      <section id="faq" className="py-16 sm:py-24 bg-slate-900/40 border-t border-slate-900/80 scroll-mt-36">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-amber-400 font-mono text-xs font-bold uppercase tracking-widest block mb-2">

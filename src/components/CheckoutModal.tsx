@@ -41,7 +41,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ product, isOpen, o
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-2xl overflow-hidden bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl text-slate-100 grid grid-cols-1 md:grid-cols-12"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl text-slate-100 grid grid-cols-1 md:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
       >
         <button

@@ -36,7 +36,7 @@ export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose }) => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/80 backdrop-blur-sm animate-in fade-in duration-200">
       <div 
-        className="relative w-full max-w-lg overflow-hidden bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl shadow-embergold/5 text-slate-100"
+        className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl shadow-embergold/5 text-slate-100"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}

@@ -90,7 +90,7 @@ export const MMCLogo: React.FC<MMCLogoProps> = ({
         <MMCExactLogoSVG className="w-full h-full" />
       </div>
       <div>
-        <span className="text-lg font-bold tracking-tight text-bonewhite font-sans block leading-none group-hover:text-embergold transition-colors">
+        <span className="text-base sm:text-lg font-bold tracking-tight text-bonewhite font-sans block leading-none group-hover:text-embergold transition-colors">
           Mystery Mastery
         </span>
         <span className="text-[10px] uppercase tracking-widest text-embergold font-semibold block mt-0.5">

@@ -14,15 +14,16 @@ export default function App() {
   const mmcProduct = PRODUCTS_DATA['mystery-mastery'];
 
   const handleOpenCheckout = (prod: Product) => {
-    if (prod.link) {
-      window.open(prod.link, '_blank', 'noopener,noreferrer');
+    const paymentEl = document.getElementById('payment');
+    if (paymentEl) {
+      paymentEl.scrollIntoView({ behavior: 'smooth' });
     } else {
       setCheckoutProduct(prod);
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-500 selection:text-slate-950 font-sans">
+    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-500 selection:text-slate-950 font-sans overflow-x-clip">
       
       {/* Fixed Top Navbar */}
       <Navbar
